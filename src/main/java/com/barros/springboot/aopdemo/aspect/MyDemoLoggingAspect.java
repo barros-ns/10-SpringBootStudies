@@ -4,6 +4,7 @@ import com.barros.springboot.aopdemo.enitity.Account;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.AfterThrowing;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.weaver.patterns.ArgsPointcut;
@@ -40,8 +41,21 @@ public class MyDemoLoggingAspect {
 
     }
 
-    //add a new advice for @AfterReturning on te findAccounts method
+    @AfterThrowing(
+            pointcut = "execution(* com.barros.springboot.aopdemo.dao.AccountDAO.findAccounts(..))",
+            throwing = "exc"
+    )
+    public void afterThrowingFindAccountsAdvice(JoinPoint theJoinPoint, Throwable exc){
+        //print out which method we are advising on
+        String method = theJoinPoint.getSignature().toShortString();
+        System.out.println("\n=====>>> Executing @AfterThrowing on Method: " + method);
 
+        //log the exception
+        System.out.println("\n=====>>> The exception is: " + exc);
+
+    }
+
+    //add a new advice for @AfterReturning on te findAccounts method
     @AfterReturning(
             pointcut = "execution(* com.barros.springboot.aopdemo.dao.AccountDAO.findAccounts(..))",
             returning = "result"

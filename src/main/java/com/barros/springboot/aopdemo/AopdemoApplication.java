@@ -22,9 +22,29 @@ public class AopdemoApplication {
         return runner ->{
 //            demoTheBeforeAdvice(theAccountDAO,theMembershipDAO);
 
-            demoTheAfterReturningAdvice(theAccountDAO);
-        };
+//            demoTheAfterReturningAdvice(theAccountDAO);
 
+            demoTheAfterThrowingAdvice(theAccountDAO);
+        };
+    }
+
+    private void demoTheAfterThrowingAdvice(AccountDAO theAccountDAO) {
+        //call method to retrieve accounts
+        List<Account> theAccounts = null;
+
+        try{
+            //add a boolean flag to simulate exception
+            boolean tripWire = true;
+            theAccounts = theAccountDAO.findAccounts(tripWire);
+        }
+        catch (Exception exc){
+            System.out.println("\n\nMain program: ... caught exception: " + exc);
+        }
+
+        // Print results
+        System.out.println("\nMain Program: demoTheAfterReturningAdvice " );
+        System.out.println("----");
+        System.out.println(theAccounts);
     }
 
     private void demoTheAfterReturningAdvice(AccountDAO theAccountDAO) {
