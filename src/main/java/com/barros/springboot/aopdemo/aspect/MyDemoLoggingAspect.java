@@ -12,7 +12,7 @@ public class MyDemoLoggingAspect {
     //let's start with a @Before advice
 
 //    @Before("execution(public void addAccount())")
-    @Before("execution(public void addAccount())")
+    @Before("execution(public void com.barros.springboot.aopdemo.dao.AccountDAOImpl.addAccount())")
     public void beforeAddAccountAdvice(){
         System.out.println("\n====>>> Executing @Before advice on method");
     }
