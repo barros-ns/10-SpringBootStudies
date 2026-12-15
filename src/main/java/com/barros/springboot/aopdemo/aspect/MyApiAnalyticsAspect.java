@@ -8,9 +8,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class MyApiAnalyticsAspect {
 
-    @Before("forDAOPackageNoGetterSetter()")
+    @Before("com.barros.springboot.aopdemo.aspect.ExpressionsUtils.forDAOPackageNoGetterSetter()")
     public void performApoiAnalytics(){
-        System.out.println("====>>> Performing API analytics");
+        System.out.println("\n====>>> Performing API analytics");
     }
 
 

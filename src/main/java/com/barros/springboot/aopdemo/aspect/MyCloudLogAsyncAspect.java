@@ -8,8 +8,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class MyCloudLogAsyncAspect {
 
-    @Before("forDAOPackageNoGetterSetter()")
+    @Before("com.barros.springboot.aopdemo.aspect.ExpressionsUtils.forDAOPackageNoGetterSetter()()")
     public void logToCloudAsync(){
-        System.out.println("====>>> Logging to Cloud in async fashion");
+        System.out.println("\n====>>> Logging to Cloud in async fashion");
     }
 }
