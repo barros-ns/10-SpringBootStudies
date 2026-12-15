@@ -14,12 +14,23 @@ public class MyDemoLoggingAspect {
     @Pointcut("execution(* com.barros.springboot.aopdemo.dao.*.*(..))")
     private void forDAOPackage(){}
 
-    @Before("forDAOPackage()")
+    //Create a pointCut for getter
+    @Pointcut("execution(* com.barros.springboot.aopdemo.dao.*.get*(..))")
+    private void getters(){}
+    //Create a pointCut for setter
+    @Pointcut("execution(* com.barros.springboot.aopdemo.dao.*.set*(..))")
+    private void setters(){}
+
+    //create pointcut: include package ... exclude getter/setter methods
+    @Pointcut("forDAOPackage() && !(getters() || setters())")
+    private void forDAOPackageNoGetterSetter(){}
+
+    @Before("forDAOPackageNoGetterSetter()")
     public void beforeAddAccountAdvice(){
         System.out.println("\n====>>> Executing @Before advice on method");
     }
 
-    @Before("forDAOPackage()")
+    @Before("forDAOPackageNoGetterSetter()")
     public void performApoiAnalytics(){
         System.out.println("====>>> Performing API analytics");
     }
