@@ -29,6 +29,13 @@ public class AopdemoApplication {
         theAccountDAO.addAccount(myAccount, true);
         theAccountDAO.doWork();
 
+        //call the accountDAO gett/setter methods
+        theAccountDAO.setName("TEST");
+        theAccountDAO.setServiceCode("123");
+
+        theAccountDAO.getName();
+        theAccountDAO.getServiceCode();
+
         //call the membership business method
         theMembershipDAO.addSillyMember();
         theMembershipDAO.goToSleep();
