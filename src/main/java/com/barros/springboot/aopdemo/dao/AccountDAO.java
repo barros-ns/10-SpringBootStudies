@@ -9,14 +9,14 @@ public interface AccountDAO {
 
     boolean doWork();
 
-    public String getName() ;
+     String getName() ;
 
-    public void setName(String name);
+     void setName(String name);
 
-    public String getServiceCode() ;
+     String getServiceCode() ;
 
-    public void setServiceCode(String serviceCode);
+     void setServiceCode(String serviceCode);
 
-    public List<Account> findAccounts();
+     List<Account> findAccounts();
 
 }
