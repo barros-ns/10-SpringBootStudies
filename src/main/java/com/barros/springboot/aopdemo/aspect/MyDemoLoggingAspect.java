@@ -1,5 +1,6 @@
 package com.barros.springboot.aopdemo.aspect;
 
+import com.barros.springboot.aopdemo.enitity.Account;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.Aspect;
@@ -25,6 +26,15 @@ public class MyDemoLoggingAspect {
         System.out.println("Method signature: " + methodSignature);
 
         //display method arguments
+
+        //get args
+
+        Object[] args = theJoinPoint.getArgs();
+
+        for(Object arg : args) {
+            System.out.println("Arg: " + arg);
+        }
+        //loop through args
 
     }
 
