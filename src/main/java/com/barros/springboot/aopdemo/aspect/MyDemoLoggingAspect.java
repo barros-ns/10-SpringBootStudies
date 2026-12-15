@@ -18,4 +18,9 @@ public class MyDemoLoggingAspect {
     public void beforeAddAccountAdvice(){
         System.out.println("\n====>>> Executing @Before advice on method");
     }
+
+    @Before("forDAOPackage()")
+    public void performApoiAnalytics(){
+        System.out.println("====>>> Performing API analytics");
+    }
 }
