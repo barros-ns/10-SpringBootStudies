@@ -8,6 +8,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
+import java.util.List;
+
 @SpringBootApplication
 public class AopdemoApplication {
 
@@ -18,8 +20,23 @@ public class AopdemoApplication {
     @Bean
     public CommandLineRunner commandLineRunner(AccountDAO theAccountDAO, MembershipDAO theMembershipDAO){
         return runner ->{
-            demoTheBeforeAdvice(theAccountDAO,theMembershipDAO);
+//            demoTheBeforeAdvice(theAccountDAO,theMembershipDAO);
+
+            demoTheAfterReturningAdvice(theAccountDAO);
         };
+
+    }
+
+    private void demoTheAfterReturningAdvice(AccountDAO theAccountDAO) {
+        //call method to retrieve accounts
+        List<Account> theAccounts = theAccountDAO.findAccounts();
+
+        // Print results
+        System.out.println("\nMain Program: demoTheAfterReturningAdvice " );
+        System.out.println("----");
+        for(Account account : theAccounts){
+            System.out.println(account);
+        }
     }
 
     private void demoTheBeforeAdvice(AccountDAO theAccountDAO, MembershipDAO theMembershipDAO) {
