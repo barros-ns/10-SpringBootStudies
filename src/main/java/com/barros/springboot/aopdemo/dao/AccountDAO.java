@@ -2,6 +2,8 @@ package com.barros.springboot.aopdemo.dao;
 
 import com.barros.springboot.aopdemo.enitity.Account;
 
+import java.util.List;
+
 public interface AccountDAO {
     void addAccount(Account theAccount, boolean vipFlag);
 
@@ -13,6 +15,7 @@ public interface AccountDAO {
 
     public String getServiceCode() ;
 
-
     public void setServiceCode(String serviceCode);
+
+    public List<Account> findAccounts();
 }
