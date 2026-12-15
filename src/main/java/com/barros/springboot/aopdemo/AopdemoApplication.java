@@ -27,9 +27,11 @@ public class AopdemoApplication {
         Account myAccount = new Account();
         //call the business method
         theAccountDAO.addAccount(myAccount, true);
+        theAccountDAO.doWork();
 
         //call the membership business method
         theMembershipDAO.addSillyMember();
+        theMembershipDAO.goToSleep();
 
     }
 
