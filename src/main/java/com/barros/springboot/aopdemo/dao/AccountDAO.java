@@ -18,4 +18,5 @@ public interface AccountDAO {
     public void setServiceCode(String serviceCode);
 
     public List<Account> findAccounts();
+
 }

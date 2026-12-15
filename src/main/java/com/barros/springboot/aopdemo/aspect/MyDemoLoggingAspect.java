@@ -3,6 +3,7 @@ package com.barros.springboot.aopdemo.aspect;
 import com.barros.springboot.aopdemo.enitity.Account;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
+import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.weaver.patterns.ArgsPointcut;
@@ -10,6 +11,7 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.lang.classfile.MethodSignature;
+import java.util.List;
 
 @Aspect
 @Component
@@ -36,6 +38,22 @@ public class MyDemoLoggingAspect {
         }
         //loop through args
 
+    }
+
+    //add a new advice for @AfterReturning on te findAccounts method
+
+    @AfterReturning(
+            pointcut = "execution(* com.barros.springboot.aopdemo.dao.AccountDAO.findAccounts(..))",
+            returning = "result"
+    )
+    public void afterReturningFindAccountsAdvice(JoinPoint joinPoint, List<Account> result){
+
+        //print out which method we are advising on
+        String method = joinPoint.getSignature().toShortString();
+        System.out.println("\n=====>>> Executing @AfterReturning on Method: " + method);
+
+        //print out results of the method call
+        System.out.println("=====>>> Result is: " + result);
     }
 
 
