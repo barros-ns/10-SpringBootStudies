@@ -56,9 +56,11 @@ public class MyDemoLoggingAspect {
         System.out.println("=====>>> Result is: " + result);
 
         //Post Process the data
-
         //Convert the account names to uppercase
         convertAccountNamesToUpperCase(result);
+
+        //Post Processed results
+        System.out.println("=====>>> Result is: " + result);
     }
 
     private void convertAccountNamesToUpperCase(List<Account> result) {
