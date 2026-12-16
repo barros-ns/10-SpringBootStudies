@@ -24,8 +24,29 @@ public class AopdemoApplication {
 
 //            demoTheAfterReturningAdvice(theAccountDAO);
 
-            demoTheAfterThrowingAdvice(theAccountDAO);
+//            demoTheAfterThrowingAdvice(theAccountDAO);
+
+            demoTheAfterAdvice(theAccountDAO);
         };
+    }
+
+    private void demoTheAfterAdvice(AccountDAO theAccountDAO) {
+        //call method to retrieve accounts
+        List<Account> theAccounts = null;
+
+        try{
+            //add a boolean flag to simulate exception
+            boolean tripWire = false;
+            theAccounts = theAccountDAO.findAccounts(tripWire);
+        }
+        catch (Exception exc){
+            System.out.println("\n\nMain program: ... caught exception: " + exc);
+        }
+
+        // Print results
+        System.out.println("\nMain Program: demoTheAfterReturningAdvice " );
+        System.out.println("----");
+        System.out.println(theAccounts);
     }
 
     private void demoTheAfterThrowingAdvice(AccountDAO theAccountDAO) {
