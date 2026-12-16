@@ -25,7 +25,7 @@ public class MyDemoLoggingAspect {
         System.out.println("\n====>>> Advising on: " + method);
 
         //get begin timestamp
-        long begin  = System.currentTimeMillis();
+        long begin = System.nanoTime();
 
         // execute the method
         Object result = null;
@@ -41,11 +41,11 @@ public class MyDemoLoggingAspect {
         }
 
         //get end timestamp
-        long end = System.currentTimeMillis();
+        long end = System.nanoTime();
 
         //compute duration
         long duration =  end - begin;
-        System.out.println("\n====>>> Durantion: " + duration/1000.0 + "seconds");
+        System.out.println("\n====>>> Duration: " + duration+ " nano seconds");
 
         return result;
     }

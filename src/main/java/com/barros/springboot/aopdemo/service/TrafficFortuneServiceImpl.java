@@ -24,7 +24,7 @@ public class TrafficFortuneServiceImpl implements TrafficFortuneService{
     public String getFortune(boolean tripWire) {
 
         if(tripWire){
-            throw new RuntimeException("Major accident! Highwaty is closed");
+            throw new RuntimeException("Major accident! Highway is closed");
         }
         return getFortune();
     }
