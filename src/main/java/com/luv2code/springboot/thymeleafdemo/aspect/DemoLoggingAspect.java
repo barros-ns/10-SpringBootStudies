@@ -2,6 +2,7 @@ package com.luv2code.springboot.thymeleafdemo.aspect;
 
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.Signature;
+import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
@@ -44,6 +45,20 @@ public class DemoLoggingAspect {
         for(Object arg : args){
             myLogger.info("====>> argument: " + arg);
         }
+    }
+
+    @AfterReturning(
+            pointcut = "forAppFlow()",
+            returning = "result"
+    )
+    public void afterReturning(JoinPoint joinPoint, Object result){
+
+        //Display method returned
+        String method = joinPoint.getSignature().toShortString();
+        myLogger.info("====>> In @AfterReturning: from method: " + method);
+
+        //display data returned
+        myLogger.info("====>> result: " + result);
     }
 
 
