@@ -2,6 +2,7 @@ package com.barros.springboot.aopdemo.aspect;
 
 import com.barros.springboot.aopdemo.enitity.Account;
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.Signature;
 import org.aspectj.lang.annotation.*;
 import org.aspectj.weaver.patterns.ArgsPointcut;
@@ -16,6 +17,28 @@ import java.util.List;
 @Order(2)
 public class MyDemoLoggingAspect {
     // This is where we add all of our related advices for logging
+
+    @Around("execution(* com.barros.springboot.aopdemo.service.*.getFortune(..))")
+    public Object aroundGetFortune(ProceedingJoinPoint proceedingJoinPoint) throws Throwable{
+        //print out method we are advising on
+        String method = proceedingJoinPoint.getSignature().toShortString();
+        System.out.println("\n====>>> Advising on: " + method);
+
+        //get begin timestamp
+        long begin  = System.currentTimeMillis();
+
+        // execute the method
+        Object result = proceedingJoinPoint.proceed();
+
+        //get end timestamp
+        long end = System.currentTimeMillis();
+
+        //compute duration
+        long duration =  end - begin;
+        System.out.println("\n====>>> Durantion: " + duration/1000.0 + "seconds");
+
+        return result;
+    }
 
     @Before("com.barros.springboot.aopdemo.aspect.ExpressionsUtils.forDAOPackageNoGetterSetter()")
     public void beforeAddAccountAdvice(JoinPoint theJoinPoint){
