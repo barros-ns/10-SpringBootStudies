@@ -36,8 +36,8 @@ public class MyDemoLoggingAspect {
             //log the exception
             System.out.println(exc.getMessage());
 
-            //give user a custom message
-            result = "major accident! No worries, your private AOP helicopter is on the way";
+            //rethrow exception
+            throw exc;
         }
 
         //get end timestamp
