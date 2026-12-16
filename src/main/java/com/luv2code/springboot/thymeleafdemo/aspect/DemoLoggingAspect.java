@@ -34,7 +34,16 @@ public class DemoLoggingAspect {
         //Display the method
         Signature signature = joinPoint.getSignature();
         myLogger.info("====>> in @Before: Calling method: " + signature);
-        //display the argumets
+
+        //display the arguments
+
+        //get arguments
+        Object[] args = joinPoint.getArgs();
+
+        //loop through
+        for(Object arg : args){
+            myLogger.info("====>> argument: " + arg);
+        }
     }
 
 
